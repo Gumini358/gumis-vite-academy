@@ -1,174 +1,268 @@
-import { setupDateCalculator } from './dateCalculator.js';
-import { format, differenceInCalendarDays, addDays, subDays, addMonths, subMonths, addYears, subYears } from 'date-fns'
-import { nb } from 'date-fns/locale'
 
-import { garage, cars, filteredCars } from './garage.js'
-import { welcome } from './welcome.js'
-import './style.css'
-import heroImg from './assets/hero.png'
-import javascriptLogo from './assets/javascript.svg'
-import viteLogo from './assets/vite.svg'
-import { setupCounter } from './counter.js'
+import { setupDateCalculator } from './dateCalculator.js';// Importerer funksjonen for datokalkulatoren
+
+import {
+    format,
+    differenceInCalendarDays,
+    addDays,
+    subDays,
+    addMonths,
+    subMonths,
+    addYears,
+    subYears
+} from 'date-fns';// Importerer nødvendige funksjoner fra date-fns
+
+import { nb } from 'date-fns/locale';// Importerer norsk locale for date-fns
+import { cars, filteredCars, setupGarageFilters } from './garage.js';// Importerer funksjoner og data for bilgarasjen
+import { welcome } from './welcome.js';// Importerer funksjonen for velkomstmeldingen
+import './style.css';// Importerer stilark for applikasjonen
+
+// ========================================
+// RAFAL VITE ACADEMY
+// ========================================
+
 // Formaterer dagens dato på norsk
-
 const today = new Date();
 
 const formattedDate = format(today, 'EEEE d. MMMM yyyy', {
     locale: nb
 });
-// Beregner datoen for tre måneder siden
 
+// Beregner datoen for tre måneder siden
 const lastThreeMonths = subMonths(today, 3);
 
-const formattedLastThreeMonths = format(lastThreeMonths, 'EEEE d. MMMM yyyy', {
-    locale: nb
-});
+const formattedLastThreeMonths = format(
+    lastThreeMonths,
+    'EEEE d. MMMM yyyy',
+    { locale: nb }
+);
 
 // Beregner datoen om to år
-
 const nextTwoYears = addYears(today, 2);
 
-const formattedNextTwoYears = format(nextTwoYears, 'EEEE d. MMMM yyyy', {
-    locale: nb
-});
+const formattedNextTwoYears = format(
+    nextTwoYears,
+    'EEEE d. MMMM yyyy',
+    { locale: nb }
+);
 
 // Beregner datoen for to år siden
-
 const lastTwoYears = subYears(today, 2);
 
-const formattedLastTwoYears = format(lastTwoYears, 'EEEE d. MMMM yyyy', {
-    locale: nb
-});
+const formattedLastTwoYears = format(
+    lastTwoYears,
+    'EEEE d. MMMM yyyy',
+    { locale: nb }
+);
 
 // Beregner datoen om tre måneder
-
 const nextThreeMonths = addMonths(today, 3);
 
-const formattedNextThreeMonths = format(nextThreeMonths, 'EEEE d. MMMM yyyy', {
-    locale: nb
-});
+const formattedNextThreeMonths = format(
+    nextThreeMonths,
+    'EEEE d. MMMM yyyy',
+    { locale: nb }
+);
 
 // Beregner datoen for syv dager siden
-
 const lastWeek = subDays(today, 7);
 
-const formattedLastWeek = format(lastWeek, 'EEEE d. MMMM yyyy', {
-    locale: nb
-});
+const formattedLastWeek = format(
+    lastWeek,
+    'EEEE d. MMMM yyyy',
+    { locale: nb }
+);
 
-// Beregner antall dager frem til julaften
+// Beregner datoen om syv dager
+const nextWeek = addDays(today, 7);
 
-const christmas = new Date(2026, 11, 24);
+const formattedNextWeek = format(
+    nextWeek,
+    'EEEE d. MMMM yyyy',
+    { locale: nb }
+);
+
+// Beregner antall dager frem til neste julaften
+let christmas = new Date(today.getFullYear(), 11, 24);
+
+if (differenceInCalendarDays(christmas, today) < 0) {
+    christmas = new Date(today.getFullYear() + 1, 11, 24);
+}
 
 const daysUntilChristmas = differenceInCalendarDays(
     christmas,
     today
 );
-// Beregner datoen om syv dager
 
-const nextWeek = addDays(today, 7);
+// ========================================
+// BYGGER APPLIKASJONEN
+// ========================================
 
-const formattedNextWeek = format(nextWeek, 'EEEE d. MMMM yyyy', {
-    locale: nb
-});
 document.querySelector('#app').innerHTML = `
-<section id="center">
-  <div class="hero">
-    <img src="${heroImg}" class="base" width="170" height="179">
-    <img src="${javascriptLogo}" class="framework" alt="JavaScript logo"/>
-    <img src="${viteLogo}" class="vite" alt="Vite logo" />
-  </div>
-  <div>
-    <h1>RAFAL VITE ACADEMY</h1>
-    <p>${formattedDate}</p>
-    <p>Det er ${daysUntilChristmas} dager til julaften.</p>
-    <p>Datoen om syv dager er ${formattedNextWeek}</p>
-    <p>For syv dager siden var det ${formattedLastWeek}.</p>
-    <p>Om tre måneder er det ${formattedNextThreeMonths}.</p>
-    <p>For tre måneder siden var det ${formattedLastThreeMonths}.</p>
-    <p>Om to år er det ${formattedNextTwoYears}.</p>
-    <p>For to år siden var det ${formattedLastTwoYears}.</p>
 
+<section id="center">
+
+    <!-- Hovedoverskrift -->
+    <header class="academy-header">
+        <h1>RAFAL VITE ACADEMY</h1>
+        <p>JavaScript • Vite • Date-fns</p>
+        <p>${welcome('Rafal')}</p>
+    </header>
+
+    <!-- Datooversikt -->
+    <section class="date-overview">
+
+        <h2>Datooversikt</h2>
+
+        <p>${formattedDate}</p>
+
+        <p>Det er ${daysUntilChristmas} dager til julaften.</p>
+
+        <p>Datoen om syv dager er ${formattedNextWeek}.</p>
+
+        <p>For syv dager siden var det ${formattedLastWeek}.</p>
+
+        <p>Om tre måneder er det ${formattedNextThreeMonths}.</p>
+
+        <p>For tre måneder siden var det ${formattedLastThreeMonths}.</p>
+
+        <p>Om to år er det ${formattedNextTwoYears}.</p>
+
+        <p>For to år siden var det ${formattedLastTwoYears}.</p>
+
+    </section>
+
+    <!-- Datokalkulator -->
     <section class="date-calculator">
 
-    <h2>RAFAL DATE CALCULATOR</h2>
+        <h2>RAFAL DATE CALCULATOR</h2>
 
-    <p>Beregn datoer enkelt og raskt</p>
-<label for="start-date">Velg dato</label>
+        <p>Beregn datoer enkelt og raskt</p>
 
-<input type="date" id="start-date">
-<label for="amount">Antall</label>
+        <!-- Inndata for datokalkulatoren -->
+<div class="calculator-grid">
 
-<input type="number" id="amount" min="0" step="1" value="7">
+    <div class="calculator-field">
+        <label for="start-date">Velg dato</label>
 
-<label for="unit">Tidsenhet</label>
-
-<select id="unit">
-    <option value="days">Dager</option>
-    <option value="months">Måneder</option>
-    <option value="years">År</option>
-</select>
-<label for="operation">Operasjon</label>
-    <select id="operation">
-        <option value="add">Legg til (+)</option>
-        <option value="sub">Trekk fra (-)</option>
-    </select>
-    <button type="button" id="calculate-date">
-        Beregn dato
-    </button>
-
-    <div class="date-result">
-        <h3>Resultat</h3>
-        <p id="date-result" aria-live="polite">Ingen beregning ennå</p>
+        <input type="date" id="start-date">
     </div>
+
+    <div class="calculator-field">
+        <label for="amount">Antall</label>
+
+        <input
+            type="number"
+            id="amount"
+            min="0"
+            step="1"
+            value="7"
+        >
+    </div>
+
+    <div class="calculator-field">
+        <label for="unit">Tidsenhet</label>
+
+        <select id="unit">
+            <option value="days">Dager</option>
+            <option value="months">Måneder</option>
+            <option value="years">År</option>
+        </select>
+    </div>
+
+    <div class="calculator-field">
+        <label for="operation">Operasjon</label>
+
+        <select id="operation">
+            <option value="add">Legg til (+)</option>
+            <option value="sub">Trekk fra (-)</option>
+        </select>
+    </div>
+
+</div>
+
+        <button type="button" id="calculate-date">
+            Beregn dato
+        </button>
+
+        <div class="date-result">
+
+            <h3>Resultat</h3>
+
+            <p id="date-result" aria-live="polite">
+                Ingen beregning ennå
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Bilgarasje -->
+    <section class="car-garage">
+
+        <h2>RAFAL CAR GARAGE</h2>
+
+        <p>Din digitale biloversikt</p>
+
+        <div class="garage-stats">
+
+            <p>Antall bilmerker: ${cars.length}</p>
+
+            <p>Starter med T: ${filteredCars.length}</p>
+
+        </div>
+
+        <div id="car-grid"></div>
+
+<!-- Søk og filtrering av bilmerker -->
+<div class="garage-controls">
+
+    <label for="car-search">Søk etter bilmerke</label>
+
+    <input
+        type="search"
+        id="car-search"
+        placeholder="Søk etter bilmerke..."
+        autocomplete="off"
+    >
+
+    <div class="garage-filters">
+
+        <button type="button" id="show-all" class="active">
+            Alle bilmerker
+        </button>
+
+        <button type="button" id="show-filtered">
+            Starter med T
+        </button>
+
+    </div>
+
+    <p id="car-count" aria-live="polite"></p>
+
+</div>
+
+    </section>
+
+    <!-- Bunntekst -->
+    <footer class="academy-footer">
+
+        <p>© ${today.getFullYear()} RAFAL VITE ACADEMY</p>
+
+        <p>Utviklet med JavaScript og Vite</p>
+
+    </footer>
+
 </section>
-    <p>${welcome('Rafal')}</p>
-    ${cars.map(car => `<p>${garage(car)}</p>`).join('')}
-    <h2>Filtered Cars (start with T)</h2>
-    ${filteredCars.map(car => `<p>${garage(car)}</p>`).join('')}
-  </div>
-  <button id="counter" type="button" class="counter"></button>
-</section>
 
-<div class="ticks"></div>
+`;
 
-<section id="next-steps">
-  <div id="docs">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#documentation-icon"></use></svg>
-    <h2>Documentation</h2>
-    <p>Your questions, answered</p>
-    <ul>
-      <li>
-        <a href="https://vite.dev/" target="_blank">
-          <img class="logo" src="${viteLogo}" alt="" />
-          Explore Vite
-        </a>
-      </li>
-      <li>
-        <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-          <img class="button-icon" src="${javascriptLogo}" alt="">
-          Learn more
-        </a>
-      </li>
-    </ul>
-  </div>
-  <div id="social">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#social-icon"></use></svg>
-    <h2>Connect with us</h2>
-    <p>Join the Vite community</p>
-    <ul>
-      <li><a href="https://github.com/vitejs/vite" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#github-icon"></use></svg>GitHub</a></li>
-      <li><a href="https://chat.vite.dev/" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#discord-icon"></use></svg>Discord</a></li>
-      <li><a href="https://x.com/vite_js" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#x-icon"></use></svg>X.com</a></li>
-      <li><a href="https://bsky.app/profile/vite.dev" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#bluesky-icon"></use></svg>Bluesky</a></li>
-    </ul>
-  </div>
-</section>
+// ========================================
+// INITIALISERER APPLIKASJONEN
+// ========================================
 
-<div class="ticks"></div>
-<section id="spacer"></section>
-`
+// Starter datokalkulatoren
+setupDateCalculator();// Initialiserer datokalkulatoren
 
-setupCounter(document.querySelector('#counter'));
-
-setupDateCalculator();
+// Starter søk og filtrering av bilmerker
+setupGarageFilters();// Initialiserer søk og filtrering av bilmerker

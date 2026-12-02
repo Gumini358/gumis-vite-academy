@@ -1,330 +1,197 @@
+
+/* ========================================
+   RAFAL VITE ACADEMY
+   Egendefinert design
+======================================== */
+
+/* Farger og variabler */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    --background: #203f89;
+    --surface: #2d4165;
+    --card: #263955;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #a78bfa;
+    --accent-light: #c4b5fd;
+    --green: #34d399;
+    --blue: #38bdf8;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+    font-family: system-ui, Arial, sans-serif;
+    color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* Grunnleggende stil */
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+* {
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    background: radial-gradient(
+        ellipse at top,
+        #36286d 0%,
+        #192238 60%
+    );
+    line-height: 1.6;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
+h2,
+h3,
 p {
-  margin: 0;
+    margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
-
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+button,
+input,
+select {
+    font: inherit;
 }
 
 #app {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 24px;
 }
 
 #center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
     display: flex;
-    padding: 6px 12px;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
+    gap: 35px;
+    text-align: center;
+}
 
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
+/* ========================================
+   HOVEDOVERSKRIFT
+======================================== */
 
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
+.academy-header {
+    width: 100%;
+    padding: 45px 20px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: linear-gradient(
+        135deg,
+        #564490,
+        #14213a
+    );
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.academy-header h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    color: var(--accent-light);
+    margin-bottom: 15px;
+}
+
+.academy-header p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.academy-header p:last-child {
+    color: var(--blue);
+    font-size: 18px;
+}
+
+/* ========================================
+   DATOOVERSIKT
+======================================== */
+
+.date-overview {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.date-overview h2 {
+    grid-column: 1 / -1;
+    font-size: 28px;
+    color: var(--accent-light);
+    margin-bottom: 10px;
+}
+
+.date-overview p {
+    display: flex;
+    align-items: center;
     justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+    min-height: 110px;
+    padding: 20px;
+    background: linear-gradient(
+        145deg,
+        #1e293b,
+        #0f172a
+    );
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    color: var(--text);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    transition: transform 0.3s, border-color 0.3s;
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.date-overview p:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
 }
 
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+.date-overview p:first-of-type {
+    color: var(--blue);
+    border-color: #155e75;
+    font-weight: 700;
 }
+
+.date-overview p:nth-of-type(2) {
+    color: var(--green);
+    border-color: #065f46;
+    font-weight: 700;
+}
+
 /* ========================================
    RAFAL DATE CALCULATOR
 ======================================== */
 
 .date-calculator {
-    box-sizing: border-box;
     width: 100%;
-    max-width: 500px;
-    margin: 40px auto;
-    padding: 30px;
-    background: #0f172a;
-    border: 1px solid #334155;
-    border-radius: 20px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-    color: #f8fafc;
+    max-width: 1100px;
+    margin: 15px auto;
+    padding: 35px;
+    background: linear-gradient(
+        145deg,
+        #1e293b,
+        #0f172a
+    );
+    border: 1px solid #475569;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
     text-align: left;
-    font-family: Arial, sans-serif;
 }
 
 .date-calculator h2 {
+    color: var(--accent-light);
     font-size: 25px;
-    color: #38bdf8;
     text-align: center;
     margin-bottom: 10px;
 }
 
 .date-calculator > p {
-    color: #94a3b8;
+    color: var(--muted);
     text-align: center;
     margin-bottom: 25px;
 }
+
+/* Etiketter */
 
 .date-calculator label {
     display: block;
@@ -335,71 +202,401 @@ code {
     color: #cbd5e1;
 }
 
+/* Inndata og valg */
+
 .date-calculator input,
 .date-calculator select {
-    box-sizing: border-box;
+    display: block;
     width: 100%;
-    padding: 13px;
-    background: #1e293b;
+    min-width: 0;
+    max-width: 100%;
+    padding: 14px;
+    background: #0f172a;
     border: 1px solid #475569;
     border-radius: 10px;
-    color: #f8fafc;
+    color: var(--text);
     font-size: 16px;
     color-scheme: dark;
 }
 
 .date-calculator input:focus,
 .date-calculator select:focus {
-    outline: 2px solid #38bdf8;
-    border-color: #38bdf8;
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
 }
+
+/* Beregningsknapp */
 
 #calculate-date {
     width: 100%;
     margin-top: 25px;
     padding: 15px;
-    background: linear-gradient(135deg, #0284c7, #2563eb);
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #273a61
+    );
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     font-size: 17px;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
-    transition: 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 #calculate-date:hover {
-    background: linear-gradient(135deg, #0369a1, #1d4ed8);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
 }
+
+#calculate-date:active {
+    transform: scale(0.98);
+}
+
+#calculate-date:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+/* Resultatpanel */
 
 .date-result {
     margin-top: 25px;
-    padding: 20px;
-    background: #020617;
-    border: 1px solid #334155;
-    border-radius: 12px;
+    padding: 25px 15px;
+    background: var(--background);
+    border: 1px solid #164e63;
+    border-radius: 14px;
     text-align: center;
 }
 
 .date-result h3 {
-    color: #94a3b8;
+    color: var(--muted);
     font-size: 15px;
+    margin-bottom: 10px;
 }
 
 #date-result {
-    color: #34d399;
+    color: var(--green);
     font-size: 22px;
-    font-weight: bold;
+    font-weight: 700;
     overflow-wrap: anywhere;
 }
 
+/* ========================================
+   RAFAL CAR GARAGE
+======================================== */
+
+.car-garage {
+    width: 100%;
+    max-width: 1100px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.car-garage h2 {
+    color: var(--accent-light);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.car-garage > p {
+    color: var(--muted);
+}
+
+/* Statistikk */
+
+.garage-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.garage-stats p {
+    background: var(--card);
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 20px 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent-light);
+}
+
+.garage-stats p:last-child {
+    color: var(--green);
+    border-color: #1f6451;
+}
+
+/* Rutenett for bilkort */
+
+#car-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+/* Design av bilkort */
+
+.car-card {
+    min-width: 0;
+    padding: 25px 12px;
+    background: linear-gradient(
+        145deg,
+        #1e293b,
+        #0f172a
+    );
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition: transform 0.3s,
+                border-color 0.3s,
+                box-shadow 0.3s;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.25);
+}
+
+.car-icon {
+    display: inline-block;
+    font-size: 38px;
+    transition: transform 0.3s;
+}
+
+.car-card:hover .car-icon {
+    transform: scale(1.15);
+}
+
+.car-card h3 {
+    color: var(--accent-light);
+    font-size: 18px;
+    margin: 12px 0 8px;
+}
+
+.car-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ========================================
+   BUNNTEKST
+======================================== */
+
+.academy-footer {
+    width: 100%;
+    padding: 25px 15px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.academy-footer p:first-child {
+    color: var(--accent-light);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* ========================================
+   RESPONSIVT DESIGN
+======================================== */
+
+/* Nettbrett */
+
+@media (max-width: 900px) {
+    .date-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #car-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Mobiltelefon */
+
 @media (max-width: 600px) {
+    #app {
+        padding: 20px 12px;
+    }
+
+    #center {
+        gap: 25px;
+    }
+
+    .academy-header {
+        padding: 30px 15px;
+    }
+
+    .academy-header h1 {
+        letter-spacing: 1px;
+    }
+
+    .date-overview {
+        gap: 10px;
+    }
+
+    .date-overview p {
+        padding: 14px 10px;
+        font-size: 13px;
+    }
+
     .date-calculator {
         padding: 20px;
     }
 
-    .date-calculator h2 {
+    .date-calculator h2,
+    .car-garage h2 {
         font-size: 21px;
+    }
+
+    .car-garage {
+        padding: 12px;
+    }
+
+    #car-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .car-card {
+        padding: 18px 8px;
+    }
+
+    .garage-stats p {
+        font-size: 14px;
+    }
+
+    #date-result {
+        font-size: 18px;
+    }
+}
+
+/* Tilgjengelighet */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ========================================
+   SØK OG FILTRERING
+======================================== */
+
+.garage-controls {
+    width: 100%;
+    margin: 25px 0;
+    padding: 20px;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: left;
+}
+
+.garage-controls label {
+    display: block;
+    color: var(--accent-light);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Søkefelt */
+
+#car-search {
+    width: 100%;
+    padding: 15px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+#car-search::placeholder {
+    color: var(--muted);
+}
+
+#car-search:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+}
+
+/* Filterknapper */
+
+.garage-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.garage-filters button {
+    flex: 1;
+    padding: 12px 15px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.garage-filters button:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.garage-filters button.active {
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #2563eb
+    );
+    border-color: transparent;
+    color: white;
+}
+
+/* Antall søkeresultater */
+
+#car-count {
+    margin-top: 18px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Rutenett for datokalkulatoren */
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.calculator-field {
+    min-width: 0;
+}
+
+.calculator-field label {
+    margin-top: 0;
+}
+
+/* Tilpasser kalkulatoren til mobil */
+
+@media (max-width: 600px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
     }
 }
